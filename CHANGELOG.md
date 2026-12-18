@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## [Deploy Hero 3D] — 18/12/2026
+- Đẩy Hero 3D lên `main` (Hào duyệt). Site thật: perf 96–97, LCP 2.6–2.7s, CLS 0; a11y/bp/seo 100. Ảnh tải được, hiệu ứng nghiêng chạy, không có lỗi.
+
 ## [Hero 3D] — 18/12/2026
 ### Đổi
 - Hero theo mẫu Beauté: chân dung tách nền, đặt trước chữ nền, mép trên/trái và thân dưới tan vào nền, quầng sáng sau đầu.
