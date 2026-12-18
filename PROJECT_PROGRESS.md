@@ -8,8 +8,8 @@
 | 3. Photography | ✅ Đã duyệt (ảnh tạm) | 18/12/2026 |
 | 4. 3D | ⏸ Hoãn theo yêu cầu, chờ avatar | — |
 | 5. Motion | ✅ Đã duyệt | 18/12/2026 |
-| 6. Team + Contact + Playground | 🟡 Xong với nội dung tạm, **chờ duyệt** | 18/12/2026 |
-| 7. Kiểm thử + deploy | ⬜ Chưa làm | — |
+| 6. Team + Contact + Playground | ✅ Đã duyệt (nội dung tạm) | 18/12/2026 |
+| 7. Kiểm thử + chuẩn bị deploy | 🟡 Xong, **chờ duyệt deploy** | 18/12/2026 |
 
 ## Kết quả Phase 0
 - Repo chỉ có `README.md`. File `index.html` cũ (landing page Gladia By The Waters) đã bị xoá ở commit `0c5b9a4`, vẫn khôi phục được từ lịch sử git.
@@ -76,3 +76,21 @@
 - Toàn bộ thành viên, video và link liên hệ là bản tạm, chờ Hào.
 - LCP chưa đạt 2.5s → xử lý ở Phase 7.
 - Đủ 6 module, nhưng module 1 (hero 3D) vẫn là khối tạm do avatar đang hoãn.
+
+## Kết quả Phase 7
+- **LCP:** font Anton chuyển sang `display: "optional"`. Chữ nền "HÀO SKY" là phần tử LCP của trang chủ và trước đây phải vẽ lại khi font tải xong. Trang chủ giảm từ 2.8–3.0s xuống **2.3–2.4s (đạt)**. Đánh đổi: ở lượt xem đầu trên mạng rất chậm, tiêu đề có thể hiện bằng font dự phòng; các lần xem sau sẽ dùng Anton từ bộ nhớ đệm.
+- Ảnh đầu tiên ở trang chi tiết thêm `fetchPriority="high"`. Trang chi tiết vẫn **2.6–3.1s (chưa đạt)**: ảnh đã tải xong sớm, phần chậm còn lại là thời gian chờ vẽ trên CPU giả lập chậm gấp 4 lần. Ảnh tạm chỉ 3KB nên số này chưa đại diện; cần đo lại bằng ảnh thật trên Vercel.
+- **Accessibility:** axe-core 0 lỗi. Hai mục cần người xem: (1) chữ đè trên ảnh, đã làm lớp phủ tối đậm hơn để an toàn khi ảnh thật sáng; (2) video không có phụ đề, chấp nhận được vì video không có tiếng và chỉ để minh hoạ.
+- **Responsive:** đã soát ảnh chụp toàn trang ở desktop 1440, tablet 820, iPhone SE. Sửa lỗi mô tả thẻ bộ ảnh bị ép thành nhiều dòng trên mobile. Không có trang nào tràn ngang.
+- **Chuẩn bị deploy:** `DEPLOY.md` (Vercel, checklist trước deploy, các bước, cách quay lại bản cũ). `engines.node >= 20.9.0`. `npm audit` 0 lỗ hổng.
+
+## Trạng thái so với Definition of Done
+| Tiêu chí | Trạng thái |
+|---|---|
+| Đủ 6 module chạy được | ✅ 5/6 đầy đủ. Hero chạy được nhưng là khối tạm, chưa có 3D |
+| Ảnh portfolio thật | ⏳ Đang dùng ảnh tạm |
+| Avatar 3D thật | ⏸ Hoãn theo yêu cầu (Phase 4) |
+| Tương tác và hiệu ứng | ✅ |
+| Responsive | ✅ (chưa thử máy thật) |
+| Hiệu năng và accessibility cơ bản | ✅ trang chủ. Trang chi tiết LCP cần đo lại với ảnh thật |
+| Sẵn sàng chờ duyệt deploy | ✅ `DEPLOY.md` |

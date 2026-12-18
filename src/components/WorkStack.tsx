@@ -23,12 +23,12 @@ export default function WorkStack({ lang, view }: { lang: Locale; view: string }
               data-parallax
               className="scale-[1.15] object-cover transition-[scale] duration-700 group-hover:scale-[1.18]"
             />
-            <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-bg/70 via-transparent to-bg/30 p-6 md:p-10">
+            <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-bg/80 via-bg/10 to-bg/60 p-6 md:p-10">
               <div className="flex items-start justify-between font-display text-[clamp(1.75rem,4vw,3.5rem)] uppercase leading-[1.15]">
                 <h3>{w.title[lang]}</h3>
                 <span className="text-[0.6em]">{w.year}</span>
               </div>
-              <div className="flex items-end justify-between gap-6">
+              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
                 <p className="max-w-md font-serif text-xl italic md:text-2xl">{w.summary[lang]}</p>
                 <span className="label shrink-0 border border-text/60 px-3 py-2">{w.category[lang]}</span>
               </div>

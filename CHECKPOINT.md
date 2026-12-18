@@ -22,3 +22,7 @@
 ## CP-6 — 18/12/2026 — Phase 6 (Team, Contact, Playground)
 - Nhánh: `claude/nifty-bohr-97bd09`, commit "feat: Phase 6 …".
 - Bước tiếp theo: Phase 7 (kiểm thử, tối ưu LCP, chuẩn bị deploy).
+
+## CP-7 — 18/12/2026 — Phase 7 (kiểm thử + chuẩn bị deploy)
+- Nhánh: `claude/nifty-bohr-97bd09`, commit "feat: Phase 7 …".
+- Bước tiếp theo: Hào gửi nội dung thật → thay nội dung tạm → deploy Preview trên Vercel (chờ duyệt). Phase 4 (3D) khi có avatar.

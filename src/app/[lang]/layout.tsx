@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
 import "../globals.css";
 
-const anton = Anton({ weight: "400", subsets: ["latin", "vietnamese"], variable: "--font-anton" });
+const anton = Anton({ weight: "400", subsets: ["latin", "vietnamese"], variable: "--font-anton", display: "optional" });
 // Chỉ tải đúng độ đậm/kiểu đang dùng: mỗi biến thể thêm 2–3 file font.
 const cormorant = Cormorant_Garamond({ weight: "400", style: "italic", subsets: ["latin", "vietnamese"], variable: "--font-cormorant", preload: false });
 const vietnam = Be_Vietnam_Pro({ weight: "400", subsets: ["latin", "vietnamese"], variable: "--font-vietnam" });

@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Phase 7] — 18/12/2026
+### Thêm
+- `DEPLOY.md`; `engines.node`.
+### Sửa
+- LCP: Anton `display: "optional"`; ảnh LCP trang chi tiết `fetchPriority="high"`.
+- Lớp phủ tối trên ảnh bìa đậm hơn (đọc được chữ trên ảnh sáng).
+- Mobile: mô tả và nhãn thể loại của thẻ bộ ảnh xếp dọc.
+
 ## [Phase 6] — 18/12/2026
 ### Thêm
 - `Playground.tsx` (video tự phát khi cuộn tới), `TeamList.tsx` (ảnh theo con trỏ / thẻ mobile), khối Contact mới với lưới ảnh.

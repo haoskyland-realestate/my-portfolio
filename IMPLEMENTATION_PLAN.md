@@ -40,8 +40,8 @@ assets-src/       ảnh gốc của Hào: chỉ đọc, không bao giờ sửa/x
 | 3 | Photography: dữ liệu bộ ảnh, thẻ xếp chồng, trang chi tiết, script tối ưu ảnh | Hiện ảnh thật, không cần chờ 3D. Ảnh AVIF/WebP, LCP < 2.5s (Lighthouse mobile) | ✅ Duyệt 18/12 (ảnh tạm). LCP 2.9s (còn tồn) |
 | 4 | 3D: Canvas tải lười, avatar nhìn theo chuột, camera theo cuộn, ảnh tĩnh thay thế | Không WebGL / máy yếu / reduced motion → ảnh tĩnh. Model ≤ 5MB sau nén | ⏸ Hoãn theo yêu cầu, chờ file GLB |
 | 5 | Hệ thống chuyển động: marquee, tô chữ, reveal, parallax, reduced-motion | Mọi hiệu ứng có chế độ tắt. Không giật trên mobile tầm trung | ✅ Duyệt 18/12 (camera 3D chờ Phase 4) |
-| 6 | Team + Contact + Playground (video) | Đủ 6 module chạy được | ✅ Xong 18/12 với nội dung tạm, chờ duyệt |
-| 7 | Kiểm thử, tối ưu, chuẩn bị deploy | Lighthouse ≥ 90 (Performance mobile ≥ 80 khi bật 3D), axe không có lỗi nghiêm trọng. Có hướng dẫn deploy | Hào duyệt deploy |
+| 6 | Team + Contact + Playground (video) | Đủ 6 module chạy được | ✅ Duyệt 18/12 (nội dung tạm) |
+| 7 | Kiểm thử, tối ưu, chuẩn bị deploy | Lighthouse ≥ 90 (Performance mobile ≥ 80 khi bật 3D), axe không có lỗi nghiêm trọng. Có hướng dẫn deploy | ✅ Xong 18/12, chờ duyệt deploy |
 
 ## Rủi ro chính
 1. **Avatar 3D chân thực** là phần khó và chậm nhất, và đang phụ thuộc vào file chưa có. Cách giảm rủi ro: làm hero bằng ảnh tĩnh trước, khung 3D dùng model tạm, thay model thật khi có.
