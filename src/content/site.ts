@@ -4,6 +4,8 @@
 export const locales = ["vi", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const hasLocale = (l: string): l is Locale => (locales as readonly string[]).includes(l);
+// Thêm basePath (vd. /my-portfolio trên GitHub Pages) vào đường dẫn file trong public/.
+export const asset = (path: string) => (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + path;
 
 type T = Record<Locale, string>;
 

@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## [GitHub Pages] — 18/12/2026
+### Thêm
+- `PAGES=1` / `npm run build:pages`: xuất tĩnh dưới `/my-portfolio` cho GitHub Pages; `asset()` gắn basePath cho ảnh/video.
+- Trang `/` chuyển sang `/vi/` bằng meta refresh (`app/(root)`), thay `proxy.ts`.
+- Test e2e nhận `PORT`/`BASE` để chạy trên bản tĩnh.
+### Đổi
+- Tắt Cache Components và Partial Prefetching (chưa hỗ trợ xuất tĩnh; site không dùng).
+- Link menu dùng `next/link` (tự gắn basePath).
+### Xoá
+- `src/proxy.ts`.
+
 ## [Preview] — 18/12/2026
 ### Thêm
 - `metadataBase` dùng `VERCEL_URL` khi chưa có `SITE_URL` (bản Preview đúng hreflang).

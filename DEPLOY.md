@@ -2,10 +2,18 @@
 
 > **Chưa deploy.** Chỉ làm các bước dưới đây khi Hào đã duyệt.
 
+## 0. GitHub Pages (Hào chọn ngày 18/12/2026)
+
+Địa chỉ: **https://haoskyland-realestate.github.io/my-portfolio/**. Repo đang công khai và GitHub Pages đã bật sẵn.
+
+- Build bản tĩnh: `npm run build:pages` → thư mục `out/`. Cấu hình `PAGES=1` sẽ xuất file tĩnh, thêm đường dẫn con `/my-portfolio` và tắt tối ưu ảnh.
+- GitHub Pages phục vụ nội dung từ nhánh và thư mục đặt trong **Settings → Pages**. Không đọc được cấu hình này từ phiên làm việc. Lịch sử repo cho thấy nhiều khả năng đang là `main` / root.
+- Khác biệt so với Vercel: ảnh phục vụ nguyên bản (JPG ≤ 2400px), không có AVIF/WebP theo cỡ màn hình, nên tải chậm hơn trên mobile khi dùng ảnh thật. `/` chuyển sang `/vi/` bằng meta refresh. Đường dẫn lạ sẽ ra trang 404 của bản build.
+- Test bản tĩnh: phục vụ `out/` dưới `/my-portfolio` rồi chạy `PORT=<cổng> BASE=/my-portfolio npm run test:e2e`.
+
 ## 1. Nơi deploy đề xuất: Vercel
 
-Vercel là công ty làm ra Next.js. Website này dùng `proxy.ts` (tự chuyển `/` sang `/vi`) và tính năng tối ưu ảnh của Next, nên **cần máy chủ Node**. Vercel chạy được ngay, không phải sửa gì.
-GitHub Pages **không** chạy được nếu chưa sửa code: nó chỉ phục vụ file tĩnh, nên mất phần tự chuyển trang và tối ưu ảnh.
+Vercel là công ty làm ra Next.js, có máy chủ tối ưu ảnh (AVIF/WebP theo cỡ màn hình), nên ảnh thật tải nhanh hơn GitHub Pages. Không cần sửa code.
 
 ## 2. Việc cần xong TRƯỚC khi deploy
 

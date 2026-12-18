@@ -1,7 +1,7 @@
 const { chromium, devices } = require('playwright');
 const SHOTS = process.env.SHOTS || require('os').tmpdir();
 const assert = require('assert');
-const U = 'http://localhost:3123';
+const U = 'http://localhost:' + (process.env.PORT || 3123) + (process.env.BASE || ''); // BASE=/my-portfolio khi test bản GitHub Pages
 (async () => {
   const b = await chromium.launch(); const errors = [];
   let p = await b.newPage({ viewport: { width: 1440, height: 900 } });
@@ -19,7 +19,7 @@ const U = 'http://localhost:3123';
   const tops = await p.$$eval('#works ol > li', ls => ls.map(l => Math.round(l.getBoundingClientRect().top)));
   console.log('card tops while stacked', tops); assert.ok(tops[0] < 120 && tops[1] < 200, 'cards stick at top');
   await p.evaluate(() => scrollTo(0, document.querySelector('#works ol').getBoundingClientRect().top + scrollY - 200)); await p.waitForTimeout(1200);
-  await cards.first().click(); await p.waitForURL(/\/vi\/works\/demo-01$/); await p.waitForTimeout(1500);
+  await cards.first().click(); await p.waitForURL(/\/vi\/works\/demo-01\/?$/); await p.waitForTimeout(1500);
   assert.equal(await p.locator('article img').count(), 6, '6 photos on detail');
   assert.match(await p.title(), /Bộ ảnh mẫu 01/);
   await p.screenshot({ path: `${SHOTS}/p3-detail.png`, fullPage: true });
@@ -28,11 +28,12 @@ const U = 'http://localhost:3123';
   await p.waitForTimeout(1500);
   const broken = await p.$$eval('article img', is => is.filter(i => !i.complete || !i.naturalWidth).length);
   assert.equal(broken, 0, 'no broken images');
-  await p.click('text=Bộ tiếp theo'); await p.waitForURL(/demo-02$/);
-  await p.click('nav >> text=EN'); await p.waitForURL(/\/en\/works\/demo-02$/); await p.waitForTimeout(1200);
+  await p.click('text=Bộ tiếp theo'); await p.waitForURL(/demo-02\/?$/);
+  await p.click('nav >> text=EN'); await p.waitForURL(/\/en\/works\/demo-02\/?$/); await p.waitForTimeout(1200);
   assert.ok(await p.isVisible('text=Sample series 02'));
-  assert.ok([...imgTypes].includes('image/avif'), 'served AVIF: ' + [...imgTypes]);
-  await p.goto(U + '/vi/works/khong-ton-tai'); await p.waitForTimeout(800); assert.equal(await p.locator('meta[name=robots][content*=noindex]').count() > 0, true, 'unknown slug -> noindex not-found'); assert.equal(await p.locator('article img').count(), 0);
+  if (!process.env.BASE) assert.ok([...imgTypes].includes('image/avif'), 'served AVIF: ' + [...imgTypes]); // GitHub Pages: ảnh tĩnh, không tối ưu
+  if (!process.env.BASE) { // máy chủ file tĩnh khi test không giả lập trang 404 của GitHub Pages
+  await p.goto(U + '/vi/works/khong-ton-tai'); await p.waitForTimeout(800); assert.equal(await p.locator('meta[name=robots][content*=noindex]').count() > 0, true, 'unknown slug -> noindex not-found'); assert.equal(await p.locator('article img').count(), 0); }
   // mobile
   const c = await b.newContext({ ...devices['iPhone 13'] }); p = await c.newPage(); p.on('pageerror', e => errors.push(e.message));
   await p.goto(U + '/vi/works/demo-01'); await p.waitForTimeout(1500);

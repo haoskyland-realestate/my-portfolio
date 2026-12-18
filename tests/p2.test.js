@@ -1,6 +1,7 @@
 const { chromium, devices } = require('playwright');
 const SHOTS = process.env.SHOTS || require('os').tmpdir();
 const assert = require('assert');
+const U = 'http://localhost:' + (process.env.PORT || 3123) + (process.env.BASE || '');
 (async () => {
   const b = await chromium.launch();
   const errors = [];
@@ -8,8 +9,8 @@ const assert = require('assert');
   let p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   p.on('console', m => m.type() === 'error' && errors.push(m.text()));
   p.on('pageerror', e => errors.push(e.message));
-  await p.goto('http://localhost:3123/');
-  assert.match(p.url(), /\/vi$/, 'root redirects to /vi');
+  await p.goto(U + '/');
+  await p.waitForURL(/\/vi\/?$/, { timeout: 5000 }); // "/" chuyển sang /vi (redirect hoặc meta refresh)
   assert.equal(await p.getAttribute('html', 'lang'), 'vi');
   await p.waitForTimeout(1200);
   await p.screenshot({ path: `${SHOTS}/p2-desktop-hero.png` });
@@ -27,12 +28,12 @@ const assert = require('assert');
   await p.waitForTimeout(1200); assert.ok(await p.isVisible('text=Selected photography'));
   // tablet
   p = await b.newPage({ viewport: { width: 820, height: 1180 } });
-  await p.goto('http://localhost:3123/vi'); await p.waitForTimeout(1200);
+  await p.goto(U + '/vi'); await p.waitForTimeout(1200);
   await p.screenshot({ path: `${SHOTS}/p2-tablet.png` });
   // mobile + menu
   const c = await b.newContext({ ...devices['iPhone 13'] });
   p = await c.newPage(); p.on('pageerror', e => errors.push(e.message));
-  await p.goto('http://localhost:3123/vi'); await p.waitForTimeout(1200);
+  await p.goto(U + '/vi'); await p.waitForTimeout(1200);
   await p.screenshot({ path: `${SHOTS}/p2-mobile.png` });
   await p.click('button[aria-controls=mobile-menu]');
   assert.equal(await p.getAttribute('button[aria-controls=mobile-menu]', 'aria-expanded'), 'true');
@@ -41,7 +42,7 @@ const assert = require('assert');
   assert.ok(!overflow, 'no horizontal overflow on mobile');
   // reduced motion: marquee stopped
   const rc = await b.newContext({ reducedMotion: 'reduce' });
-  p = await rc.newPage(); await p.goto('http://localhost:3123/vi');
+  p = await rc.newPage(); await p.goto(U + '/vi');
   assert.equal(await p.$eval('.ghost-track', e => getComputedStyle(e).animationName), 'none');
   assert.deepEqual(errors, []);
   console.log('ALL CHECKS PASSED');

@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const SHOTS = process.env.SHOTS || require('os').tmpdir();
 const assert = require('assert');
-const U = 'http://localhost:3123';
+const U = 'http://localhost:' + (process.env.PORT || 3123) + (process.env.BASE || ''); // BASE=/my-portfolio khi test bản GitHub Pages
 const scrollTo = (p, sel, off = 0) => p.evaluate(([s, o]) => window.scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY + o), [sel, off]);
 (async () => {
   const b = await chromium.launch(); const errors = [];
@@ -38,7 +38,7 @@ const scrollTo = (p, sel, off = 0) => p.evaluate(([s, o]) => window.scrollTo(0, 
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(800);
   await p.click('nav >> text=Dự án'); await p.waitForTimeout(1500);
   await p.evaluate(() => window.scrollTo(0, document.querySelector('#works ol').getBoundingClientRect().top + scrollY - 200)); await p.waitForTimeout(1200);
-  await p.locator('#works ol > li a').first().click(); await p.waitForURL(/demo-01$/); await p.waitForTimeout(1500);
+  await p.locator('#works ol > li a').first().click(); await p.waitForURL(/demo-01\/?$/); await p.waitForTimeout(1500);
   const clip = () => p.$$eval('article [data-reveal]', is => is.map(i => getComputedStyle(i).clipPath));
   const c0 = await clip(); console.log('clip before', c0[c0.length - 1]);
   assert.match(c0[c0.length - 1], /inset\(100%/, 'below-fold image hidden before reveal');

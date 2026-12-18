@@ -1,5 +1,5 @@
 import generated from "./works.generated.json";
-import type { Locale } from "./site";
+import { asset, type Locale } from "./site";
 
 // Thông tin chữ của từng bộ ảnh. `slug` phải trùng tên thư mục trong assets-src/works/.
 // BẢN NHÁP: 3 bộ demo-* là ảnh tạm, thay bằng bộ ảnh thật của Hào.
@@ -31,7 +31,9 @@ const series: Series[] = [
 ];
 
 export type Photo = { src: string; width: number; height: number; blurDataURL: string };
-const photos = generated as Record<string, Photo[]>;
+const photos = Object.fromEntries(
+  Object.entries(generated as Record<string, Photo[]>).map(([k, ps]) => [k, ps.map((p) => ({ ...p, src: asset(p.src) }))]),
+);
 
 // Chỉ hiện bộ nào đã có ảnh đã xử lý.
 export const works = series

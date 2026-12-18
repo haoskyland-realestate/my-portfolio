@@ -19,7 +19,7 @@ export default function Nav({ lang }: { lang: Locale }) {
         <ul className="hidden gap-8 text-sm uppercase tracking-wider md:flex">
           {site.nav.map((n) => (
             <li key={n.id}>
-              <a href={`/${lang}#${n.id}`} className="transition-colors hover:text-accent">{n.label[lang]}</a>
+              <Link href={`/${lang}#${n.id}`} className="transition-colors hover:text-accent">{n.label[lang]}</Link>
             </li>
           ))}
         </ul>
@@ -27,7 +27,7 @@ export default function Nav({ lang }: { lang: Locale }) {
           <Link href={otherPath} hrefLang={other} className="label text-muted hover:text-text" aria-label={`${other.toUpperCase()} — ${other === "en" ? "English" : "Tiếng Việt"}`}>
             {other.toUpperCase()}
           </Link>
-          <a href={`/${lang}#contact`} className="label hidden hover:text-accent sm:inline">{site.book[lang]}</a>
+          <Link href={`/${lang}#contact`} className="label hidden hover:text-accent sm:inline">{site.book[lang]}</Link>
           <button
             className="label md:hidden"
             aria-expanded={open}
@@ -42,7 +42,7 @@ export default function Nav({ lang }: { lang: Locale }) {
         <ul id="mobile-menu" className="wrap flex flex-col gap-6 pb-8 pt-4 font-display text-4xl md:hidden">
           {[...site.nav, { id: "contact", label: site.book }].map((n) => (
             <li key={n.id}>
-              <a href={`/${lang}#${n.id}`} onClick={close} className="hover:text-accent">{n.label[lang]}</a>
+              <Link href={`/${lang}#${n.id}`} onClick={close} className="hover:text-accent">{n.label[lang]}</Link>
             </li>
           ))}
         </ul>

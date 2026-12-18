@@ -1,7 +1,7 @@
 const { chromium, devices } = require('playwright');
 const SHOTS = process.env.SHOTS || require('os').tmpdir();
 const assert = require('assert');
-const U = 'http://localhost:3123';
+const U = 'http://localhost:' + (process.env.PORT || 3123) + (process.env.BASE || ''); // BASE=/my-portfolio khi test bản GitHub Pages
 const go = (p, sel, off = 0) => p.evaluate(([s, o]) => window.scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY + o), [sel, off]);
 (async () => {
   const b = await chromium.launch(); const errors = [];
