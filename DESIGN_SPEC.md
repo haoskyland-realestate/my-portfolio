@@ -1,6 +1,6 @@
 # DESIGN_SPEC — Hào Sky Creative Portfolio
 
-> Trạng thái: **bản nháp Phase 1, chờ Hào duyệt**. Ngày: 18/12/2026.
+> Trạng thái: **đã duyệt 18/12/2026**: nền tối, "HÀO SKY", song ngữ vi/en, GSAP, avatar 3D làm sau, liên hệ bằng link.
 
 ## 1. Nguồn tham khảo
 

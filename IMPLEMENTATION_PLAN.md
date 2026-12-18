@@ -8,7 +8,7 @@
 | Framework | Next.js (App Router) + React + TypeScript | Theo brief |
 | Style | Tailwind CSS v4, token màu theo DESIGN_SPEC | Theo brief |
 | 3D | three + @react-three/fiber + @react-three/drei | Theo brief. Tải lười (lazy) bằng `next/dynamic({ ssr:false })` |
-| Animation | **GSAP + ScrollTrigger** | Đề xuất **bỏ Framer Motion**: GSAP đã làm được mọi hiệu ứng trong spec, dùng cả hai là trùng chức năng và nặng thêm (brief: "tránh thư viện thừa"). Chờ Hào duyệt |
+| Animation | **GSAP + ScrollTrigger** | ✅ Đã chốt 18/12: **bỏ Framer Motion**: GSAP đã làm được mọi hiệu ứng trong spec, dùng cả hai là trùng chức năng và nặng thêm (brief: "tránh thư viện thừa"). Chờ Hào duyệt |
 | Cuộn mượt | Lenis | Nhỏ, hợp với GSAP |
 | Ảnh | `next/image` (AVIF/WebP) + script `sharp` tạo nhiều cỡ ảnh | Tối ưu theo brief |
 | Kiểm thử | ESLint + `tsc` + Playwright (chụp màn hình 3 cỡ: desktop/tablet/mobile) + Lighthouse | — |
@@ -35,8 +35,8 @@ assets-src/       ảnh gốc của Hào: chỉ đọc, không bao giờ sửa/x
 | Phase | Việc | Tiêu chí xong | Phụ thuộc |
 |---|---|---|---|
 | 0 | Kiểm tra repo | Báo cáo | ✅ Xong 18/12 |
-| 1 | Đặc tả + kế hoạch + 6 tài liệu | Hào duyệt | ← **đang ở đây** |
-| 2 | Khởi tạo Next.js, token, font, Nav, Footer, khung 6 section, SmoothScroll, chuyển trang | `build` + `lint` + `tsc` qua. Điều hướng bàn phím OK. Chụp màn hình 3 cỡ | Phase 1 được duyệt |
+| 1 | Đặc tả + kế hoạch + 6 tài liệu | Hào duyệt | ✅ Duyệt 18/12 |
+| 2 | Khởi tạo Next.js, token, font, Nav, Footer, khung 6 section, SmoothScroll, chuyển trang | `build` + `lint` + `tsc` qua. Điều hướng bàn phím OK. Chụp màn hình 3 cỡ | ← **đang chờ duyệt** |
 | 3 | Photography: dữ liệu bộ ảnh, thẻ xếp chồng, trang chi tiết, script tối ưu ảnh | Hiện ảnh thật, không cần chờ 3D. Ảnh AVIF/WebP, LCP < 2.5s (Lighthouse mobile) | **Ảnh thật** (có thể dùng ảnh tạm trong lúc chờ) |
 | 4 | 3D: Canvas tải lười, avatar nhìn theo chuột, camera theo cuộn, ảnh tĩnh thay thế | Không WebGL / máy yếu / reduced motion → ảnh tĩnh. Model ≤ 5MB sau nén | **File GLB avatar** (dùng model tạm đến khi có) |
 | 5 | Hệ thống chuyển động: marquee, tô chữ, reveal, parallax, reduced-motion | Mọi hiệu ứng có chế độ tắt. Không giật trên mobile tầm trung | Phase 2–4 |

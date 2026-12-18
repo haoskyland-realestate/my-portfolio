@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #101114;
+  --color-surface: #1d2026;
+  --color-text: #d9d6cf;
+  --color-muted: #8e8b85;
+  --color-accent: #a68c70;
+  --color-line: rgb(217 214 207 / 0.12);
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-vietnam), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.wrap {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: clamp(20px, 5vw, 80px);
+}
+
+.label {
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+/* Chữ nền khổng lồ chạy ngang (Beauté style) */
+.ghost {
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 28vw, 26rem);
+  line-height: 0.85;
+  color: var(--color-surface);
+  white-space: nowrap;
+  user-select: none;
+}
+.ghost-track {
+  display: flex;
+  width: max-content;
+  animation: ghost-run 40s linear infinite;
+}
+@keyframes ghost-run {
+  to { transform: translateX(-50%); }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ghost-track { animation: none; }
+}

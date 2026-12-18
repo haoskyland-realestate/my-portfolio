@@ -5,3 +5,8 @@
 - Nội dung: 6 tài liệu dự án. Chưa có code.
 - Khôi phục: `git checkout <commit CP-1>`. Commit được ghi trong CHANGELOG.
 - Bước tiếp theo: Phase 2, sau khi Hào duyệt.
+
+## CP-2 — 18/12/2026 — Phase 2 (nền tảng + điều hướng)
+- Nhánh: `claude/nifty-bohr-97bd09`. Commit ghi trong git log ("feat: Phase 2 …").
+- Chạy thử: `npm install && npm run dev`.
+- Bước tiếp theo: Phase 3 Photography, sau khi Hào duyệt và gửi ảnh.

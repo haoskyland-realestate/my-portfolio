@@ -1,0 +1,60 @@
+// Toàn bộ chữ trên trang nằm ở đây. Sửa nội dung chỉ cần sửa file này.
+// BẢN NHÁP: câu chữ dựa trên brief, chờ Hào duyệt/thay bằng nội dung thật.
+
+export const locales = ["vi", "en"] as const;
+export type Locale = (typeof locales)[number];
+export const hasLocale = (l: string): l is Locale => (locales as readonly string[]).includes(l);
+
+type T = Record<Locale, string>;
+
+export const site = {
+  name: "HÀO SKY",
+  tags: ["#PHOTOGRAPHY", "#MOTION", "#3D", "#CREATIVE TEAM"],
+  nav: [
+    { id: "about", label: { vi: "Giới thiệu", en: "About" } },
+    { id: "works", label: { vi: "Dự án", en: "Works" } },
+    { id: "playground", label: { vi: "Motion", en: "Motion" } },
+    { id: "team", label: { vi: "Team", en: "Team" } },
+  ],
+  book: { vi: "LIÊN HỆ", en: "BOOK" } as T,
+  skip: { vi: "Bỏ qua đến nội dung", en: "Skip to content" } as T,
+  menu: { vi: "Menu", en: "Menu" } as T,
+  sections: {
+    about: {
+      ghost: "HÀO SKY",
+      label: { vi: "Giới thiệu", en: "About me" } as T,
+      statement: {
+        vi: "Hình ảnh tốt không chỉ để nhìn. Nó kể một câu chuyện và khiến người xem ở lại.",
+        en: "A good image is not only seen. It tells a story and makes people stay.",
+      } as T,
+      list: ["PHOTOGRAPHY", "MOTION GRAPHICS", "3D", "AI VIDEO"],
+    },
+    works: {
+      ghost: "WORKS",
+      label: { vi: "Ảnh chọn lọc", en: "Selected photography" } as T,
+      empty: { vi: "Bộ ảnh đang được cập nhật.", en: "Photo series coming soon." } as T,
+    },
+    playground: {
+      ghost: "PLAYGROUND",
+      label: { vi: "Motion & thử nghiệm", en: "Motion & experiments" } as T,
+      empty: { vi: "Video đang được cập nhật.", en: "Videos coming soon." } as T,
+    },
+    team: {
+      ghost: "TEAM",
+      label: { vi: "Đội ngũ sáng tạo", en: "Creative team" } as T,
+      empty: { vi: "Thành viên đang được cập nhật.", en: "Team members coming soon." } as T,
+    },
+    contact: {
+      label: { vi: "Liên hệ & hợp tác", en: "Contact & collaboration" } as T,
+      title: { vi: "Cùng tạo nên điều đáng nhớ", en: "Let's create something great together" } as T,
+      // Chờ Hào cung cấp link thật; để trống thì kênh đó không hiện.
+      links: [
+        { label: "Email", href: "" },
+        { label: "Zalo", href: "" },
+        { label: "Instagram", href: "" },
+        { label: "Facebook", href: "" },
+      ],
+    },
+  },
+  footer: { vi: "Mọi hình ảnh thuộc bản quyền của tác giả.", en: "All images © their authors." } as T,
+};
