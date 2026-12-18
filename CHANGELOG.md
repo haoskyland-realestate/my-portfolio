@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## [Hero] — 18/12/2026
+### Đổi
+- Hero dùng ảnh chân dung "pro 5" trong khung vòm (tải trước, ưu tiên cao), có lớp chuyển tối dưới dòng hashtag. Mô tả ảnh (alt) có bản tiếng Việt và tiếng Anh.
+
 ## [Nghịch cảnh] — 18/12/2026
 ### Thêm
 - Bộ ảnh "Nghịch cảnh / Adversity" (10 ảnh chọn từ 13, đã xoay lại đúng chiều), tên và giới thiệu do Hào đặt. Năm chụp chờ xác nhận.

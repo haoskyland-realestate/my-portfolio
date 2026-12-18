@@ -35,7 +35,7 @@
 - Thứ tự (tiền tố 01–14 quyết định thứ tự trên web):
   01 _MG_0448 (bìa) · 02 IMG_1433 · 03 _MG_0502 + 04 _MG_0512 (cặp dọc) · 05 IMG_1429 · 06 IMG_1431 · 07 IMG_1435 · 08 IMG_1430 · 09 _MG_0858 + 10 _MG_0148 (cặp dọc) · 11 IMG_1436 · 12 IMG_1434 · 13 _MG_0892 · 14 _MG_1090 (kết, đổi trang phục)
 - Loại: _MG_0744 (trùng góc với IMG_1436), IMG_1432 (trùng với IMG_1429), _MG_0406 (quầy nước ven đường, khác mạch truyện), _MG_1072 (trùng bối cảnh đồng cỏ với _MG_1090).
-- Ảnh chính "pro 5" (PRO5_main, Sony A7 III, 10/2023) đã tải về nhưng chưa dùng, chờ Hào chốt vị trí.
+- Ảnh chính "pro 5" (PRO5_main, Sony A7 III, 10/2023) dùng ở Hero: `public/media/hero/pro5.webp` (900px, WebP, khoảng 42 KB). Bản chép nằm ở `assets-src/hero/`; dựng lại bằng sharp, `resize({width:900}).webp({quality:78})`.
 
 ## Nghịch cảnh — `nghich-canh` (18/12/2026)
 - Nguồn: thư mục Drive "Nghịch cảnh" của Hào, 13 file PNG 2160×3840, không có EXIF (chưa rõ máy chụp).

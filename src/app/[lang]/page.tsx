@@ -17,7 +17,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <Hero />
+      <Hero lang={lang} />
       <Section id="about" label={s.about.label[lang]}>
         <div className="grid gap-12 md:grid-cols-12">
           <FillText text={s.about.statement[lang]} className="font-display text-[clamp(2rem,4.5vw,4rem)] uppercase leading-[1.15] md:col-span-8" />
