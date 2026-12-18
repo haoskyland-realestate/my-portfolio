@@ -45,6 +45,18 @@ Mở cửa sổ Terminal thứ hai, chạy test (cần Playwright):
 npm run test:e2e
 ```
 
+## 3b. Bản Preview đầu tiên (Hào đã duyệt 18/12/2026)
+
+1. Vào vercel.com, đăng nhập bằng GitHub.
+2. **Add New… → Project** → **Import** repo `haoskyland-realestate/my-portfolio`. Nếu không thấy repo, bấm "Adjust GitHub App Permissions" để cấp quyền cho Vercel đọc repo này.
+3. Giữ nguyên mọi thiết lập, chưa cần thêm biến môi trường. Bấm **Deploy**.
+   - Lần deploy đầu sẽ chạy trên nhánh `main`. Nhánh `main` hiện chưa có code website, nên bản đó **có thể báo lỗi hoặc ra trang trống**. Việc này bình thường, không ảnh hưởng gì.
+4. Báo lại cho Claude. Lần đẩy code tiếp theo lên nhánh `claude/nifty-bohr-97bd09` sẽ tự tạo bản Preview. Link nằm ở tab **Deployments** của project (dạng `…-git-claude-nifty-bohr-….vercel.app`).
+5. Bản Preview tự dùng địa chỉ Vercel cấp cho thẻ hreflang (`VERCEL_URL`). `SITE_URL` chỉ cần đặt khi lên bản chính thức.
+6. Mở link Preview trên điện thoại thật và gửi nhận xét.
+
+Mặc định, Vercel có thể bật **Deployment Protection**: chỉ người đã đăng nhập Vercel mới xem được bản Preview. Muốn gửi link cho người khác xem thì tắt tính năng này trong **Settings → Deployment Protection**, hoặc tạo link chia sẻ.
+
 ## 4. Các bước trên Vercel (Hào tự bấm, cần đăng nhập)
 
 1. Vào vercel.com → **Add New… → Project** → chọn repo GitHub `my-portfolio`.

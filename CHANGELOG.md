@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## [Preview] — 18/12/2026
+### Thêm
+- `metadataBase` dùng `VERCEL_URL` khi chưa có `SITE_URL` (bản Preview đúng hreflang).
+- `DEPLOY.md` §3b: hướng dẫn tạo bản Preview đầu tiên qua Vercel ↔ GitHub.
+
 ## [Phase 7] — 18/12/2026
 ### Thêm
 - `DEPLOY.md`; `engines.node`.

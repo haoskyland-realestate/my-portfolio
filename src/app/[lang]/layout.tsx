@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const desc = lang === "en" ? "Photography, motion & 3D portfolio of Hào Sky." : "Portfolio nhiếp ảnh, motion và 3D của Hào Sky.";
   return {
     // Đặt SITE_URL (vd. https://ten-mien-cua-hao) khi deploy để link chia sẻ/hreflang đúng tên miền.
-    metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+    // Bản Preview trên Vercel tự dùng VERCEL_URL (Vercel cấp sẵn) khi chưa đặt SITE_URL.
+    metadataBase: new URL(process.env.SITE_URL ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")),
     title: "Hào Sky — Creative Portfolio",
     description: desc,
     alternates: { languages: { vi: "/vi", en: "/en" } },
