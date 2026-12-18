@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## [Deploy] — 18/12/2026
+- Bản build tĩnh đầu tiên lên `main` → https://haoskyland-realestate.github.io/my-portfolio/
+
 ## [GitHub Pages] — 18/12/2026
 ### Thêm
 - `PAGES=1` / `npm run build:pages`: xuất tĩnh dưới `/my-portfolio` cho GitHub Pages; `asset()` gắn basePath cho ảnh/video.

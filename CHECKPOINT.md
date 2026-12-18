@@ -26,3 +26,7 @@
 ## CP-7 — 18/12/2026 — Phase 7 (kiểm thử + chuẩn bị deploy)
 - Nhánh: `claude/nifty-bohr-97bd09`, commit "feat: Phase 7 …".
 - Bước tiếp theo: Hào gửi nội dung thật → thay nội dung tạm → deploy Preview trên Vercel (chờ duyệt). Phase 4 (3D) khi có avatar.
+
+## CP-8 — 18/12/2026 — GitHub Pages
+- Nguồn: `claude/nifty-bohr-97bd09` @ `7fb97b6`. Bản build: `main` @ `afcf96b`.
+- Quay lại: đẩy lại bản build cũ lên `main`, hoặc `git revert` commit deploy trên `main`.

@@ -1,6 +1,11 @@
 # DEPLOY — Hướng dẫn đưa website lên mạng
 
-> **Chưa deploy.** Chỉ làm các bước dưới đây khi Hào đã duyệt.
+> **Đang chạy (bản thử, nội dung tạm):** https://haoskyland-realestate.github.io/my-portfolio/ — deploy 18/12/2026.
+
+### Cập nhật web sau khi sửa code
+1. Trên nhánh mã nguồn: `npm run build:pages`.
+2. Chép toàn bộ `out/` (gồm `.nojekyll`) đè lên nhánh `main`, giữ `README.md` của `main`, rồi commit và push. GitHub tự dựng lại trang trong khoảng 1 phút.
+Mỗi lần đẩy lên `main` cần Hào đồng ý.
 
 ## 0. GitHub Pages (Hào chọn ngày 18/12/2026)
 

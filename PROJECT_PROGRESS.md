@@ -9,7 +9,7 @@
 | 4. 3D | ⏸ Hoãn theo yêu cầu, chờ avatar | — |
 | 5. Motion | ✅ Đã duyệt | 18/12/2026 |
 | 6. Team + Contact + Playground | ✅ Đã duyệt (nội dung tạm) | 18/12/2026 |
-| 7. Kiểm thử + chuẩn bị deploy | 🟡 Xong, **chờ duyệt deploy** | 18/12/2026 |
+| 7. Kiểm thử + chuẩn bị deploy | ✅ Đã deploy bản thử lên GitHub Pages (Hào duyệt) | 18/12/2026 |
 
 ## Kết quả Phase 0
 - Repo chỉ có `README.md`. File `index.html` cũ (landing page Gladia By The Waters) đã bị xoá ở commit `0c5b9a4`, vẫn khôi phục được từ lịch sử git.
@@ -94,3 +94,11 @@
 | Responsive | ✅ (chưa thử máy thật) |
 | Hiệu năng và accessibility cơ bản | ✅ trang chủ. Trang chi tiết LCP cần đo lại với ảnh thật |
 | Sẵn sàng chờ duyệt deploy | ✅ `DEPLOY.md` |
+
+## Deploy GitHub Pages — 18/12/2026
+- Hào chọn GitHub Pages thay cho Vercel và cho phép đẩy lên `main`.
+- **Đang chạy:** https://haoskyland-realestate.github.io/my-portfolio/ (nội dung tạm).
+- `main` = bản build tĩnh (commit `afcf96b`, build từ `7fb97b6`). Mã nguồn ở `claude/nifty-bohr-97bd09`. Workflow "pages build and deployment" của GitHub đã chạy thành công.
+- Kiểm tra trên trang thật: `/` chuyển sang `/vi/`; menu cuộn đúng; mở chi tiết bộ ảnh; đổi ngôn ngữ; video tự phát; không lỗi console hay request hỏng.
+- Lighthouse mobile trên trang thật (1 lần đo): `/vi/` Perf 96, LCP 2.4s; `/vi/works/demo-01/` Perf 98, LCP 2.1s. A11y, Best Practices, SEO đều 100; CLS 0. Cả hai trang đạt mục tiêu LCP ≤ 2.5s với ảnh tạm.
+- Rủi ro: khi thay ảnh thật, Pages phục vụ ảnh nguyên bản (≤ 2400px, không AVIF) nên LCP có thể tăng. Cần đo lại.
