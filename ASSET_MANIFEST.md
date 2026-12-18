@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Ảnh chân dung hero | 1 ảnh chân dung nghiêng hoặc chính diện, nền trơn (để tách nền làm ảnh thay thế 3D) | JPG/PNG ≥ 2400px cạnh dài | ⏳ Chờ Hào |
 | Avatar 3D | File `.glb`/`.gltf`, có khung xương (rig) đầu và cổ để quay theo chuột | GLB | ⏳ Chờ Hào. Chưa chọn cách làm |
-| Bộ ảnh Photography | 3–6 bộ. Mỗi bộ: tên, năm, thể loại, mô tả 1–2 câu, 6–15 ảnh | JPG gốc ≥ 2400px | ⏳ Chờ Hào. Đang dùng 3 bộ ảnh tạm `demo-*` |
+| Bộ ảnh Photography | 3–6 bộ. Mỗi bộ: tên, năm, thể loại, mô tả 1–2 câu, 6–15 ảnh | JPG gốc ≥ 2400px | 🟡 1 bộ thật: `2023-the-lot` (14/18 ảnh, tên tạm "Bãi xe" chờ Hào chốt). 3 bộ `demo-*` còn giữ, xoá khi Hào đồng ý |
 | Video Motion | 4–8 clip ngắn 5–20s + ảnh bìa | MP4 H.264 | ⏳ Chờ Hào. Đang dùng 4 video tạm `demo-*` |
 | Team | Tên, vai trò, ảnh chân dung, link (tùy chọn) | JPG | ⏳ Chờ Hào. Đang dùng 3 người tạm |
 | Thương hiệu | Logo "Hào Sky" (nếu có) | SVG/PNG | ⏳ Chờ Hào. Nếu chưa có, tạm dùng logo chữ Anton |
@@ -29,3 +29,10 @@
   Sau đó khai báo trong `src/content/motion.ts`, chọn tỉ lệ `16/9`, `9/16` hoặc `1/1`.
 - **Thành viên:** ảnh dọc khoảng 900×1200 đặt vào `public/media/team/`, khai báo tên và vai trò (vi/en) trong `src/content/team.ts`.
 - **Liên hệ:** điền `href` trong `src/content/site.ts` → `contact.links`, ví dụ `mailto:...`, `https://zalo.me/...`, `https://instagram.com/...`.
+
+## Bộ ảnh 2023 — `2023-the-lot` (18/12/2026)
+- Nguồn: thư mục Drive của Hào (bộ ảnh 2023), 18 file .png thực chất là JPEG, Canon EOS 5D Mark II, 29/07–01/08/2023. Bản gốc trên Drive không bị đụng tới; bản chép nằm ở `assets-src/works/2023-the-lot/` (không commit).
+- Thứ tự (tiền tố 01–14 quyết định thứ tự trên web):
+  01 _MG_0448 (bìa) · 02 IMG_1433 · 03 _MG_0502 + 04 _MG_0512 (cặp dọc) · 05 IMG_1429 · 06 IMG_1431 · 07 IMG_1435 · 08 IMG_1430 · 09 _MG_0858 + 10 _MG_0148 (cặp dọc) · 11 IMG_1436 · 12 IMG_1434 · 13 _MG_0892 · 14 _MG_1090 (kết, đổi trang phục)
+- Loại: _MG_0744 (trùng góc với IMG_1436), IMG_1432 (trùng với IMG_1429), _MG_0406 (quầy nước ven đường, khác mạch truyện), _MG_1072 (trùng bối cảnh đồng cỏ với _MG_1090).
+- Ảnh chính "pro 5" (PRO5_main, Sony A7 III, 10/2023) đã tải về nhưng chưa dùng, chờ Hào chốt vị trí.

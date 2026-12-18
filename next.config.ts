@@ -9,8 +9,8 @@ const nextConfig: NextConfig = {
   // Cache Components / Partial Prefetching chưa hỗ trợ xuất tĩnh; site không dùng "use cache" nên tắt hẳn.
   ...(pages && { output: "export", basePath, trailingSlash: true }),
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
-  // shortcut: GitHub Pages không có máy chủ tối ưu ảnh nên ảnh phục vụ nguyên bản (≤2400px JPG); thêm loader/ảnh nhiều cỡ nếu Pages thành host chính thức.
-  images: { formats: ["image/avif", "image/webp"], qualities: [75], unoptimized: pages },
+  // GitHub Pages không có máy chủ tối ưu ảnh: loader tĩnh trỏ tới bản WebP nhiều cỡ do `npm run images` dựng sẵn.
+  images: { formats: ["image/avif", "image/webp"], qualities: [75], ...(pages && { loader: "custom", loaderFile: "./src/content/image-loader.ts" }) },
   turbopack: {
     rules: {
       "*.css": {

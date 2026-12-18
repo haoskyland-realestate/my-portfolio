@@ -26,6 +26,9 @@ for (const slug of series) {
       .resize(MAX, MAX, { fit: "inside", withoutEnlargement: true })
       .jpeg({ quality: 85, mozjpeg: true })
       .toFile(path.join(OUT, slug, name));
+    // Bản WebP nhiều cỡ cho GitHub Pages (src/content/image-loader.ts chọn cỡ). Giữ khớp WIDTHS ở đó.
+    for (const w of [640, 1080, 1600, 2400])
+      await img.clone().resize({ width: w, withoutEnlargement: true }).webp({ quality: 75 }).toFile(path.join(OUT, slug, name.replace(".jpg", `-${w}.webp`)));
     const blur = await img.clone().resize(16, 16, { fit: "inside" }).jpeg({ quality: 50 }).toBuffer();
     manifest[slug].push({
       src: `/media/works/${slug}/${name}`,

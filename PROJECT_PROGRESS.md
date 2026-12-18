@@ -88,11 +88,11 @@
 | Tiêu chí | Trạng thái |
 |---|---|
 | Đủ 6 module chạy được | ✅ 5/6 đầy đủ. Hero chạy được nhưng là khối tạm, chưa có 3D |
-| Ảnh portfolio thật | ⏳ Đang dùng ảnh tạm |
+| Ảnh portfolio thật | 🟡 1 bộ thật (2023-the-lot); còn 3 bộ demo |
 | Avatar 3D thật | ⏸ Hoãn theo yêu cầu (Phase 4) |
 | Tương tác và hiệu ứng | ✅ |
 | Responsive | ✅ (chưa thử máy thật) |
-| Hiệu năng và accessibility cơ bản | ✅ trang chủ. Trang chi tiết LCP cần đo lại với ảnh thật |
+| Hiệu năng và accessibility cơ bản | ✅ trang chủ. Trang ảnh thật: đo lại trên GitHub Pages sau khi đẩy main (máy chủ thử cục bộ không nén nên số đo không đại diện) |
 | Sẵn sàng chờ duyệt deploy | ✅ `DEPLOY.md` |
 
 ## Deploy GitHub Pages — 18/12/2026
