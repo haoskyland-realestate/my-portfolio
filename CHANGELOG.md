@@ -2,7 +2,7 @@
 
 ## [Ảnh thật 2023] — 18/12/2026
 ### Thêm
-- Bộ ảnh thật đầu tiên `2023-the-lot` (14 ảnh, chọn và xếp từ 18 ảnh), đứng đầu mục Dự án. Tên và mô tả là bản nháp.
+- Bộ ảnh thật đầu tiên `2023-the-lot` (14 ảnh, chọn và xếp từ 18 ảnh), đứng đầu mục Dự án. Tên "Mùa mưa 2023 / Monsoon '23" (Hào chốt); mô tả là bản nháp.
 - `npm run images` sinh thêm WebP 640/1080/1600/2400; bản GitHub Pages dùng loader tĩnh `src/content/image-loader.ts` để tải đúng cỡ.
 ### Đổi
 - Test e2e p3/p5 theo bộ ảnh đầu tiên mới.

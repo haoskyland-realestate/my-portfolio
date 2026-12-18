@@ -21,7 +21,7 @@ const U = 'http://localhost:' + (process.env.PORT || 3123) + (process.env.BASE |
   await p.evaluate(() => scrollTo(0, document.querySelector('#works ol').getBoundingClientRect().top + scrollY - 200)); await p.waitForTimeout(1200);
   await cards.first().click(); await p.waitForURL(/\/vi\/works\/2023-the-lot\/?$/); await p.waitForTimeout(1500);
   assert.equal(await p.locator('article img').count(), 14, '14 photos on detail');
-  assert.match(await p.title(), /Bãi xe/);
+  assert.match(await p.title(), /Mùa mưa 2023/);
   await p.screenshot({ path: `${SHOTS}/p3-detail.png`, fullPage: true });
   // all images actually load
   await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } });

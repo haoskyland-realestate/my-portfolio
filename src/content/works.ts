@@ -7,10 +7,10 @@ type Text = Record<Locale, string>;
 export type Series = { slug: string; title: Text; year: string; category: Text; summary: Text };
 
 const series: Series[] = [
-  // BẢN NHÁP chữ: tên bộ ảnh là tên tạm, chờ Hào chốt. Chỉ mô tả những gì thấy trong ảnh + EXIF.
+  // Tên do Hào chốt 18/12/2026; mô tả vẫn là bản nháp. Chỉ mô tả những gì thấy trong ảnh + EXIF.
   {
     slug: "2023-the-lot",
-    title: { vi: "Bãi xe", en: "The Lot" },
+    title: { vi: "Mùa mưa 2023", en: "Monsoon '23" },
     year: "2023",
     category: { vi: "Chân dung thời trang", en: "Fashion portrait" },
     summary: {
