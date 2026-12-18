@@ -18,11 +18,11 @@ const series: Series[] = [
       en: "A black suit among box trucks, pallet stacks and steel cargo beds. Overcast sky, flash lifting the figure off an industrial set.",
     },
   },
-  // Tên và lời giới thiệu do Hào đặt 18/12/2026; bản tiếng Anh là bản dịch. Năm chụp chờ Hào xác nhận.
+  // Tên và lời giới thiệu do Hào đặt 18/12/2026; bản tiếng Anh là bản dịch. Chụp tháng 11/2026 (Hào xác nhận).
   {
     slug: "nghich-canh",
     title: { vi: "Nghịch cảnh", en: "Adversity" },
-    year: "—",
+    year: "11/2026",
     category: { vi: "Chân dung", en: "Portrait" },
     summary: {
       vi: "Nghịch cảnh có thể trở thành cơ hội để con người soi chiếu lại chính mình.",

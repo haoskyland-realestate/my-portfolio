@@ -38,8 +38,8 @@
 - Ảnh chính "pro 5" (PRO5_main, Sony A7 III, 10/2023) đã tải về nhưng chưa dùng, chờ Hào chốt vị trí.
 
 ## Nghịch cảnh — `nghich-canh` (18/12/2026)
-- Nguồn: thư mục Drive "Nghịch cảnh" của Hào, 13 file PNG 2160×3840, không có EXIF (chưa rõ năm chụp và máy).
+- Nguồn: thư mục Drive "Nghịch cảnh" của Hào, 13 file PNG 2160×3840, không có EXIF (chưa rõ máy chụp).
 - Ảnh 1–12 trên Drive bị xoay ngang 90°; bản chép trong `assets-src/works/nghich-canh/` đã xoay lại đúng chiều. Ảnh gốc trên Drive giữ nguyên.
 - Thứ tự (số trong ngoặc là tên file gốc): 01 (1) mở đầu, một mình bên bàn · 02 (3) cúi đầu khoanh tay · 03 (4) tay chống cằm · 04 (6) tựa bàn · 05 (7) ôm mặt ngửa lên, cao trào · 06 (8) cận, cúi đầu · 07 (9) cận, ngẩng dần · 08 (10) đứng giữa, ngẩng nhìn lên · 09 (12) ghế trống · 10 (13) toàn cảnh, ảnh dọc kết.
 - Loại: 2 và 5 (trùng khung với 1, 3, 4), 11 (trùng với 12, có đèn exit xanh gây nhiễu).
-- Năm hiển thị "—": chờ Hào xác nhận.
+- Chụp tháng 11/2026 (Hào xác nhận).
