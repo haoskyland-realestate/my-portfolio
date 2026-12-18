@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## [Deploy 2] — 18/12/2026
+- Đẩy bộ ảnh "Mùa mưa 2023" lên `main` (Hào duyệt). Đo trên site thật: trang chủ perf 97, LCP 2.4s; trang bộ ảnh perf 95, LCP 2.8s; a11y/bp/seo 100.
+
 ## [Ảnh thật 2023] — 18/12/2026
 ### Thêm
 - Bộ ảnh thật đầu tiên `2023-the-lot` (14 ảnh, chọn và xếp từ 18 ảnh), đứng đầu mục Dự án. Tên "Mùa mưa 2023 / Monsoon '23" (Hào chốt); mô tả là bản nháp.
