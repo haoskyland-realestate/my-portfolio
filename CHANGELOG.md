@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## [Deploy Hero] — 18/12/2026
+- Đẩy Hero ảnh pro 5 lên `main` (Hào duyệt). Site thật: trang chủ perf 96, LCP 2.6s; a11y/bp/seo 100.
+
 ## [Hero] — 18/12/2026
 ### Đổi
 - Hero dùng ảnh chân dung "pro 5" trong khung vòm (tải trước, ưu tiên cao), có lớp chuyển tối dưới dòng hashtag. Mô tả ảnh (alt) có bản tiếng Việt và tiếng Anh.
