@@ -42,16 +42,19 @@ export const site = {
     playground: {
       ghost: "PLAYGROUND",
       label: { vi: "Motion & thử nghiệm", en: "Motion & experiments" } as T,
-      empty: { vi: "Video đang được cập nhật.", en: "Videos coming soon." } as T,
     },
     team: {
       ghost: "TEAM",
       label: { vi: "Đội ngũ sáng tạo", en: "Creative team" } as T,
-      empty: { vi: "Thành viên đang được cập nhật.", en: "Team members coming soon." } as T,
     },
     contact: {
       label: { vi: "Liên hệ & hợp tác", en: "Contact & collaboration" } as T,
       title: { vi: "Cùng tạo nên điều đáng nhớ", en: "Let's create something great together" } as T,
+      intro: {
+        vi: "Nhận chụp ảnh, dựng video motion và hình ảnh 3D cho thương hiệu, dự án và cá nhân.",
+        en: "Photography, motion video and 3D visuals for brands, projects and people.",
+      } as T,
+      pending: { vi: "Kênh liên hệ đang được cập nhật.", en: "Contact channels coming soon." } as T,
       // Chờ Hào cung cấp link thật; để trống thì kênh đó không hiện.
       links: [
         { label: "Email", href: "" },

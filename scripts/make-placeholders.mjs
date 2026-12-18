@@ -20,3 +20,22 @@ for (const [slug, [a, b]] of Object.entries(sets)) {
   }
 }
 console.log("Đã tạo ảnh tạm");
+
+// Team: ảnh chân dung tạm (ảnh nhỏ, đặt thẳng vào public; next/image tự tối ưu).
+await mkdir("public/media/team", { recursive: true });
+for (const [i, c] of ["#3a3f4b", "#41302a", "#2b2f2a"].entries()) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200"><rect width="100%" height="100%" fill="${c}"/>
+    <circle cx="450" cy="470" r="190" fill="#d9d6cf" opacity=".18"/><rect x="190" y="720" width="520" height="480" rx="260" fill="#d9d6cf" opacity=".18"/></svg>`;
+  await sharp(Buffer.from(svg)).jpeg({ quality: 80 }).toFile(`public/media/team/demo-${i + 1}.jpg`);
+}
+
+// Motion: video tạm 4 giây + ảnh bìa (cần ffmpeg).
+await mkdir("public/media/motion", { recursive: true });
+const { execFileSync } = await import("node:child_process");
+for (const [i, [w, h]] of [[1280, 720], [720, 1280], [1080, 1080], [1280, 720]].entries()) {
+  const out = `public/media/motion/demo-${i + 1}`;
+  const src = `gradients=s=${w}x${h}:c0=0x1d2026:c1=0xa68c70:speed=0.02:d=4,format=yuv420p`;
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", src, "-c:v", "libx264", "-crf", "30", "-movflags", "+faststart", "-an", `${out}.mp4`]);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", `${out}.mp4`, "-frames:v", "1", "-q:v", "4", `${out}.jpg`]);
+}
+console.log("Đã tạo ảnh team + video tạm");

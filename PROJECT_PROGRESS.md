@@ -7,8 +7,8 @@
 | 2. Nền tảng + điều hướng | ✅ Đã duyệt | 18/12/2026 |
 | 3. Photography | ✅ Đã duyệt (ảnh tạm) | 18/12/2026 |
 | 4. 3D | ⏸ Hoãn theo yêu cầu, chờ avatar | — |
-| 5. Motion | 🟡 Xong, **chờ duyệt** | 18/12/2026 |
-| 6. Team + Contact | ⬜ Chưa làm | — |
+| 5. Motion | ✅ Đã duyệt | 18/12/2026 |
+| 6. Team + Contact + Playground | 🟡 Xong với nội dung tạm, **chờ duyệt** | 18/12/2026 |
 | 7. Kiểm thử + deploy | ⬜ Chưa làm | — |
 
 ## Kết quả Phase 0
@@ -62,3 +62,17 @@
 - Chưa thử trên điện thoại thật. Playwright chỉ giả lập iPhone 13.
 - Hero chưa có hiệu ứng mở đầu, chờ ảnh chân dung.
 - LCP vẫn ~2.9s (xem phần còn tồn của Phase 3).
+
+## Kết quả Phase 6
+- **Playground (Motion):** lưới khảm video (ngang, dọc, vuông) với ảnh bìa và `preload="none"`. Video chỉ tải và phát khi cuộn tới, dừng khi ra khỏi màn hình. Khi bật reduced motion, video không tự phát và hiện nút điều khiển. Nếu trình duyệt chặn tự phát thì cũng hiện nút điều khiển. Nội dung nằm ở `src/content/motion.ts`.
+- **Team:** tên cỡ lớn. Trên desktop, rê chuột hoặc Tab tới một người thì ảnh của họ hiện theo con trỏ và tên đổi màu nhấn. Trên mobile, mỗi người là một thẻ có ảnh. Nội dung nằm ở `src/content/team.ts`.
+- **Contact:** khối tối gồm tiêu đề, đoạn giới thiệu dịch vụ, các link liên hệ (chỉ hiện link đã điền) và lưới ảnh nhỏ kiểu Beauté. Chưa có link nào thì hiện "Kênh liên hệ đang được cập nhật".
+- Nội dung tạm: `scripts/make-placeholders.mjs` tạo ảnh team (`public/media/team/demo-*`) và video 4s kèm ảnh bìa (`public/media/motion/demo-*`, dùng ffmpeg).
+- Sửa lỗi lint tồn từ Phase 5: các file test dùng `require()`. Đã tắt quy tắc đó riêng cho `tests/`.
+- Kiểm tra đã chạy: tsc, eslint (sạch), build. `npm run test:e2e` (p2, p3, p5, p6) đều qua. Riêng p6 kiểm tra: video không tự phát khi chưa tới, phát khi vào màn hình, dừng khi ra; hover và focus hiện ảnh thành viên; mobile có ảnh trong thẻ, không tràn ngang; reduced motion thì video dừng và có nút điều khiển; hiện thông báo liên hệ đang cập nhật.
+- Lighthouse `/vi` mobile: Perf 89, A11y, Best Practices, SEO đều 100. CLS 0. LCP 3.3s (dao động 2.9–3.3s giữa các lần đo).
+
+## Còn tồn sau Phase 6
+- Toàn bộ thành viên, video và link liên hệ là bản tạm, chờ Hào.
+- LCP chưa đạt 2.5s → xử lý ở Phase 7.
+- Đủ 6 module, nhưng module 1 (hero 3D) vẫn là khối tạm do avatar đang hoãn.

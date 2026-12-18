@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Phase 6] — 18/12/2026
+### Thêm
+- `Playground.tsx` (video tự phát khi cuộn tới), `TeamList.tsx` (ảnh theo con trỏ / thẻ mobile), khối Contact mới với lưới ảnh.
+- `src/content/team.ts`, `src/content/motion.ts`; ảnh team + video tạm.
+- Test `tests/p6.test.js`.
+### Sửa
+- ESLint: cho phép `require()` trong `tests/` (lỗi lint lọt vào commit Phase 5).
+
 ## [Phase 5] — 18/12/2026
 ### Thêm
 - `Motion.tsx`: chữ nền tăng tốc theo cuộn, tô màu chữ theo cuộn (`FillText`), parallax ảnh bìa, thẻ cũ tối dần, ảnh hiện dần ở trang chi tiết. Tắt hết khi reduced motion.

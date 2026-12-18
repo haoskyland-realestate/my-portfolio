@@ -18,3 +18,7 @@
 ## CP-5 — 18/12/2026 — Phase 5 (Motion)
 - Nhánh: `claude/nifty-bohr-97bd09`, commit "feat: Phase 5 …".
 - Bước tiếp theo: Phase 6 (Team, Contact, Playground video).
+
+## CP-6 — 18/12/2026 — Phase 6 (Team, Contact, Playground)
+- Nhánh: `claude/nifty-bohr-97bd09`, commit "feat: Phase 6 …".
+- Bước tiếp theo: Phase 7 (kiểm thử, tối ưu LCP, chuẩn bị deploy).
