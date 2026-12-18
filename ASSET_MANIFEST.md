@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Ảnh chân dung hero | 1 ảnh chân dung nghiêng hoặc chính diện, nền trơn (để tách nền làm ảnh thay thế 3D) | JPG/PNG ≥ 2400px cạnh dài | ⏳ Chờ Hào |
 | Avatar 3D | File `.glb`/`.gltf`, có khung xương (rig) đầu và cổ để quay theo chuột | GLB | ⏳ Chờ Hào. Chưa chọn cách làm |
-| Bộ ảnh Photography | 3–6 bộ. Mỗi bộ: tên, năm, thể loại, mô tả 1–2 câu, 6–15 ảnh | JPG gốc ≥ 2400px | 🟡 1 bộ thật: `2023-the-lot` (14/18 ảnh, tên "Mùa mưa 2023 / Monsoon '23"). 3 bộ `demo-*` còn giữ, xoá khi Hào đồng ý |
+| Bộ ảnh Photography | 3–6 bộ. Mỗi bộ: tên, năm, thể loại, mô tả 1–2 câu, 6–15 ảnh | JPG gốc ≥ 2400px | 🟡 2 bộ thật: `nghich-canh` (10/13 ảnh) và `2023-the-lot` (14/18 ảnh, tên "Mùa mưa 2023 / Monsoon '23"). 3 bộ `demo-*` còn giữ, xoá khi Hào đồng ý |
 | Video Motion | 4–8 clip ngắn 5–20s + ảnh bìa | MP4 H.264 | ⏳ Chờ Hào. Đang dùng 4 video tạm `demo-*` |
 | Team | Tên, vai trò, ảnh chân dung, link (tùy chọn) | JPG | ⏳ Chờ Hào. Đang dùng 3 người tạm |
 | Thương hiệu | Logo "Hào Sky" (nếu có) | SVG/PNG | ⏳ Chờ Hào. Nếu chưa có, tạm dùng logo chữ Anton |
@@ -36,3 +36,10 @@
   01 _MG_0448 (bìa) · 02 IMG_1433 · 03 _MG_0502 + 04 _MG_0512 (cặp dọc) · 05 IMG_1429 · 06 IMG_1431 · 07 IMG_1435 · 08 IMG_1430 · 09 _MG_0858 + 10 _MG_0148 (cặp dọc) · 11 IMG_1436 · 12 IMG_1434 · 13 _MG_0892 · 14 _MG_1090 (kết, đổi trang phục)
 - Loại: _MG_0744 (trùng góc với IMG_1436), IMG_1432 (trùng với IMG_1429), _MG_0406 (quầy nước ven đường, khác mạch truyện), _MG_1072 (trùng bối cảnh đồng cỏ với _MG_1090).
 - Ảnh chính "pro 5" (PRO5_main, Sony A7 III, 10/2023) đã tải về nhưng chưa dùng, chờ Hào chốt vị trí.
+
+## Nghịch cảnh — `nghich-canh` (18/12/2026)
+- Nguồn: thư mục Drive "Nghịch cảnh" của Hào, 13 file PNG 2160×3840, không có EXIF (chưa rõ năm chụp và máy).
+- Ảnh 1–12 trên Drive bị xoay ngang 90°; bản chép trong `assets-src/works/nghich-canh/` đã xoay lại đúng chiều. Ảnh gốc trên Drive giữ nguyên.
+- Thứ tự (số trong ngoặc là tên file gốc): 01 (1) mở đầu, một mình bên bàn · 02 (3) cúi đầu khoanh tay · 03 (4) tay chống cằm · 04 (6) tựa bàn · 05 (7) ôm mặt ngửa lên, cao trào · 06 (8) cận, cúi đầu · 07 (9) cận, ngẩng dần · 08 (10) đứng giữa, ngẩng nhìn lên · 09 (12) ghế trống · 10 (13) toàn cảnh, ảnh dọc kết.
+- Loại: 2 và 5 (trùng khung với 1, 3, 4), 11 (trùng với 12, có đèn exit xanh gây nhiễu).
+- Năm hiển thị "—": chờ Hào xác nhận.
