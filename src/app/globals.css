@@ -63,6 +63,17 @@ body {
   to { transform: translateX(-50%); }
 }
 
+/* Hero: mép trên/trái của ảnh gốc bị cắt phẳng, thân dưới tan vào nền */
+.hero-cut {
+  --fade: linear-gradient(to bottom, transparent 0, #000 10%, #000 60%, transparent 95%), linear-gradient(to right, transparent 0, #000 16%);
+  -webkit-mask-image: var(--fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade);
+  mask-composite: intersect;
+}
+/* Quầng sáng sau đầu: tách tóc đen khỏi nền tối */
+.hero-glow { background: radial-gradient(closest-side, rgb(217 214 207 / 0.09), transparent); }
+
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }

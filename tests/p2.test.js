@@ -14,6 +14,13 @@ const U = 'http://localhost:' + (process.env.PORT || 3123) + (process.env.BASE |
   assert.equal(await p.getAttribute('html', 'lang'), 'vi');
   await p.waitForTimeout(1200);
   await p.screenshot({ path: `${SHOTS}/p2-desktop-hero.png` });
+  // hero: ảnh tách nền đã tải; các lớp [data-depth] lệch theo chuột, chữ nền giữ vị trí
+  assert.ok(await p.$eval('section[aria-label] img', i => i.complete && i.naturalWidth > 0), 'hero image loaded');
+  const ghostTop = () => p.$eval('.ghost', e => e.getBoundingClientRect().top);
+  const g0 = await ghostTop();
+  await p.mouse.move(80, 120, { steps: 8 }); await p.waitForTimeout(1200);
+  assert.notEqual(await p.$eval('[data-depth="1"]', e => getComputedStyle(e).transform), 'none', 'portrait tilts with pointer');
+  assert.ok(Math.abs((await ghostTop()) - g0) < 15, 'ghost stays centred while tilting');
   await p.screenshot({ path: `${SHOTS}/p2-desktop-full.png`, fullPage: true });
   // skip link is first tab stop
   await p.keyboard.press('Tab');

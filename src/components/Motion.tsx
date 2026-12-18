@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 //   [data-parallax]  ảnh trôi chậm hơn khung chứa
 //   [data-stack]>li  thẻ phía dưới tối dần khi thẻ sau đè lên (chỉ desktop)
 //   .ghost-track     chữ nền chạy nhanh hơn khi cuộn nhanh
+//   [data-depth]     lớp lệch và nghiêng theo chuột, theo hệ số chiều sâu (chỉ desktop có chuột)
 // Không chạy gì khi người dùng bật "giảm chuyển động": trang vẫn đủ nội dung, chỉ đứng yên.
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const libs = () => Promise.all([import("lenis"), import("gsap"), import("gsap/ScrollTrigger")]);
@@ -71,6 +72,19 @@ export default function Motion() {
             yPercent: 7, ease: "none",
             scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true },
           });
+        });
+        gsap.matchMedia().add("(min-width: 768px) and (pointer: fine)", () => {
+          const layers = gsap.utils.toArray<HTMLElement>("[data-depth]").map((el) => {
+            const q = (p: string) => gsap.quickTo(el, p, { duration: 0.9, ease: "power3" });
+            return { d: Number(el.dataset.depth), x: q("x"), y: q("y"), r: q("rotationY") };
+          });
+          if (!layers.length) return;
+          const move = (e: PointerEvent) => {
+            const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+            layers.forEach((l) => { l.x(nx * 40 * l.d); l.y(ny * 20 * l.d); l.r(nx * 10 * l.d); });
+          };
+          addEventListener("pointermove", move);
+          return () => removeEventListener("pointermove", move);
         });
         gsap.matchMedia().add("(min-width: 768px)", () => {
           gsap.utils.toArray<HTMLElement>("[data-stack] > li").forEach((li) => {

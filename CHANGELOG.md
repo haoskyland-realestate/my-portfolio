@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Hero 3D] — 18/12/2026
+### Đổi
+- Hero theo mẫu Beauté: chân dung tách nền, đặt trước chữ nền, mép trên/trái và thân dưới tan vào nền, quầng sáng sau đầu.
+- Hiệu ứng chiều sâu: `[data-depth]` trong `Motion.tsx` làm chân dung, quầng sáng và chữ nền lệch và nghiêng theo chuột (chỉ desktop có chuột, tắt khi bật giảm chuyển động).
+- Test p2 kiểm tra ảnh hero đã tải, chân dung nghiêng theo chuột, chữ nền giữ vị trí.
+
 ## [Deploy Hero] — 18/12/2026
 - Đẩy Hero ảnh pro 5 lên `main` (Hào duyệt). Site thật: trang chủ perf 96, LCP 2.6s; a11y/bp/seo 100.
 
