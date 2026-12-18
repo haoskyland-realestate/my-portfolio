@@ -48,6 +48,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/works/[slu
             blurDataURL={p.blurDataURL}
             sizes="(min-width: 768px) 60vw, 100vw"
             preload={i === 0}
+            data-reveal={i === 0 ? undefined : ""} /* ảnh đầu là LCP: hiện ngay, không ẩn chờ hiệu ứng */
             className={`h-auto w-full ${span(p, i)}`}
           />
         ))}

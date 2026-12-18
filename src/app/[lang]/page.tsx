@@ -3,6 +3,7 @@ import { hasLocale, site } from "@/content/site";
 import Hero from "@/components/Hero";
 import Section from "@/components/Section";
 import WorkStack from "@/components/WorkStack";
+import FillText from "@/components/FillText";
 import { works } from "@/content/works";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -15,7 +16,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Hero />
       <Section id="about" label={s.about.label[lang]}>
         <div className="grid gap-12 md:grid-cols-12">
-          <p className="font-display text-[clamp(2rem,4.5vw,4rem)] uppercase leading-[1.15] md:col-span-8">{s.about.statement[lang]}</p>
+          <FillText text={s.about.statement[lang]} className="font-display text-[clamp(2rem,4.5vw,4rem)] uppercase leading-[1.15] md:col-span-8" />
           <ul className="label space-y-3 text-muted md:col-span-3 md:col-start-10 md:self-end">
             {s.about.list.map((i) => <li key={i}>{i}</li>)}
           </ul>

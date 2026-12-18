@@ -14,3 +14,7 @@
 ## CP-3 — 18/12/2026 — Phase 3 (Photography, ảnh tạm)
 - Nhánh: `claude/nifty-bohr-97bd09`, commit "feat: Phase 3 …".
 - Bước tiếp theo: thay ảnh thật, sau đó Phase 4 (3D, đang hoãn theo yêu cầu) hoặc Phase 5 (motion).
+
+## CP-5 — 18/12/2026 — Phase 5 (Motion)
+- Nhánh: `claude/nifty-bohr-97bd09`, commit "feat: Phase 5 …".
+- Bước tiếp theo: Phase 6 (Team, Contact, Playground video).

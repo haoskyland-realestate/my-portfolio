@@ -37,9 +37,9 @@ assets-src/       ảnh gốc của Hào: chỉ đọc, không bao giờ sửa/x
 | 0 | Kiểm tra repo | Báo cáo | ✅ Xong 18/12 |
 | 1 | Đặc tả + kế hoạch + 6 tài liệu | Hào duyệt | ✅ Duyệt 18/12 |
 | 2 | Khởi tạo Next.js, token, font, Nav, Footer, khung 6 section, SmoothScroll, chuyển trang | `build` + `lint` + `tsc` qua. Điều hướng bàn phím OK. Chụp màn hình 3 cỡ | ✅ Duyệt 18/12 |
-| 3 | Photography: dữ liệu bộ ảnh, thẻ xếp chồng, trang chi tiết, script tối ưu ảnh | Hiện ảnh thật, không cần chờ 3D. Ảnh AVIF/WebP, LCP < 2.5s (Lighthouse mobile) | ✅ Xong với ảnh tạm 18/12, chờ duyệt. LCP 2.9s (còn tồn) |
-| 4 | 3D: Canvas tải lười, avatar nhìn theo chuột, camera theo cuộn, ảnh tĩnh thay thế | Không WebGL / máy yếu / reduced motion → ảnh tĩnh. Model ≤ 5MB sau nén | **File GLB avatar** (dùng model tạm đến khi có) |
-| 5 | Hệ thống chuyển động: marquee, tô chữ, reveal, parallax, reduced-motion | Mọi hiệu ứng có chế độ tắt. Không giật trên mobile tầm trung | Phase 2–4 |
+| 3 | Photography: dữ liệu bộ ảnh, thẻ xếp chồng, trang chi tiết, script tối ưu ảnh | Hiện ảnh thật, không cần chờ 3D. Ảnh AVIF/WebP, LCP < 2.5s (Lighthouse mobile) | ✅ Duyệt 18/12 (ảnh tạm). LCP 2.9s (còn tồn) |
+| 4 | 3D: Canvas tải lười, avatar nhìn theo chuột, camera theo cuộn, ảnh tĩnh thay thế | Không WebGL / máy yếu / reduced motion → ảnh tĩnh. Model ≤ 5MB sau nén | ⏸ Hoãn theo yêu cầu, chờ file GLB |
+| 5 | Hệ thống chuyển động: marquee, tô chữ, reveal, parallax, reduced-motion | Mọi hiệu ứng có chế độ tắt. Không giật trên mobile tầm trung | ✅ Xong 18/12, chờ duyệt (camera 3D chờ Phase 4) |
 | 6 | Team + Contact + Playground (video) | Đủ 6 module chạy được | Nội dung team, video, kênh liên hệ |
 | 7 | Kiểm thử, tối ưu, chuẩn bị deploy | Lighthouse ≥ 90 (Performance mobile ≥ 80 khi bật 3D), axe không có lỗi nghiêm trọng. Có hướng dẫn deploy | Hào duyệt deploy |
 

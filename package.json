@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "test:e2e": "node tests/p2.test.js && node tests/p3.test.js && node tests/p5.test.js"
   },
   "dependencies": {
     "gsap": "^3.15.1",

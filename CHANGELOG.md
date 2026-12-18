@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Phase 5] — 18/12/2026
+### Thêm
+- `Motion.tsx`: chữ nền tăng tốc theo cuộn, tô màu chữ theo cuộn (`FillText`), parallax ảnh bìa, thẻ cũ tối dần, ảnh hiện dần ở trang chi tiết. Tắt hết khi reduced motion.
+- Test e2e trong `tests/`, script `npm run test:e2e`.
+### Đổi
+- `SmoothScroll.tsx` → `Motion.tsx`.
+
 ## [Phase 3] — 18/12/2026
 ### Thêm
 - `scripts/optimize-images.mjs` (`npm run images`), `scripts/make-placeholders.mjs` (ảnh tạm demo).

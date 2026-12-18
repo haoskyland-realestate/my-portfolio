@@ -4,7 +4,7 @@ import { Anton, Be_Vietnam_Pro, Cormorant_Garamond } from "next/font/google";
 import { hasLocale, locales, site } from "@/content/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
+import Motion from "@/components/Motion";
 import "../globals.css";
 
 const anton = Anton({ weight: "400", subsets: ["latin", "vietnamese"], variable: "--font-anton" });
@@ -35,7 +35,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-accent focus:px-4 focus:py-2 focus:text-bg">
           {site.skip[lang]}
         </a>
-        <SmoothScroll />
+        <Motion />
         <Nav lang={lang} />
         <main id="main">{children}</main>
         <Footer lang={lang} />

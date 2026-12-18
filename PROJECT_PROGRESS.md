@@ -5,9 +5,9 @@
 | 0. Kiểm tra repo | ✅ Xong | 18/12/2026 |
 | 1. Đặc tả + kế hoạch | ✅ Đã duyệt | 18/12/2026 |
 | 2. Nền tảng + điều hướng | ✅ Đã duyệt | 18/12/2026 |
-| 3. Photography | 🟡 Xong với ảnh tạm, **chờ duyệt** | 18/12/2026 |
-| 4. 3D | ⬜ Chưa làm | — |
-| 5. Motion | ⬜ Chưa làm | — |
+| 3. Photography | ✅ Đã duyệt (ảnh tạm) | 18/12/2026 |
+| 4. 3D | ⏸ Hoãn theo yêu cầu, chờ avatar | — |
+| 5. Motion | 🟡 Xong, **chờ duyệt** | 18/12/2026 |
 | 6. Team + Contact | ⬜ Chưa làm | — |
 | 7. Kiểm thử + deploy | ⬜ Chưa làm | — |
 
@@ -36,7 +36,7 @@
 - Quy trình ảnh: bỏ ảnh gốc vào `assets-src/works/<tên-bộ>/` rồi chạy `npm run images`. Script xoay ảnh theo EXIF, thu cạnh dài về tối đa 2400px, tạo ảnh mờ dùng làm nền chờ, rồi ghi `src/content/works.generated.json`. Bản gốc không bị sửa. Next.js tự trả ảnh AVIF/WebP theo cỡ màn hình.
 - Trang chủ: thẻ bộ ảnh xếp chồng (sticky), ảnh nền mờ trong lúc tải, bấm vào thẻ mở trang chi tiết.
 - Trang chi tiết `/vi|en/works/<tên-bộ>`: tiêu đề lớn, năm và thể loại, lưới ảnh lệch (ảnh ngang chiếm cả hàng, ảnh dọc so le), link sang bộ tiếp theo.
-- Đường dẫn bộ ảnh không tồn tại: hiện trang "không tìm thấy" kèm `noindex`. Mã HTTP là 200 theo cơ chế streaming của Next 16 Cache Components (đúng tài liệu Next).
+- Đường dẫn bộ ảnh không tồn tại: hiện trang "không tìm thấy" kèm `noindex`. Mã HTTP có lúc 404, có lúc 200 tuỳ thời điểm streaming của Next 16 Cache Components (đúng tài liệu Next).
 - Tối ưu: GSAP và Lenis tải sau lần vẽ đầu. Hiệu ứng chuyển trang dùng Web Animations API có sẵn trong trình duyệt và bỏ qua ở lần tải đầu. Giảm font từ 14 xuống 5–9 file.
 - Lighthouse mobile (localhost, giả lập 4G chậm): Performance 93–95, Accessibility 100, Best Practices 100, SEO 100. CLS 0, TBT 70–130ms.
 - Kiểm tra đã chạy: build, tsc, eslint. Playwright: 3 thẻ hiện đủ, thẻ dính khi cuộn, mở chi tiết đủ 6 ảnh, không ảnh hỏng, chuyển bộ tiếp theo, đổi ngôn ngữ, ảnh trả về AVIF, slug lạ ra trang không tìm thấy, mobile không tràn ngang. Bộ test Phase 2 chạy lại vẫn qua.
@@ -46,3 +46,19 @@
 - 3 bộ `demo-*` là ảnh tạm. Thay bằng ảnh thật: thêm thư mục ảnh, sửa chữ trong `src/content/works.ts`, xoá `demo-*` (cần Hào đồng ý), chạy `npm run images`.
 - Hero vẫn là khối tạm, chờ ảnh chân dung.
 - Đã đặt `SITE_URL` qua biến môi trường, cần gán khi deploy.
+
+## Kết quả Phase 5
+- `Motion.tsx` (thay `SmoothScroll`) là nơi duy nhất tải GSAP và Lenis, sau lần vẽ đầu. Hiệu ứng gắn qua data-attribute nên component server không phải đổi, và được dựng lại mỗi lần đổi trang.
+- Chữ nền chạy nhanh hơn khi cuộn nhanh (tăng tốc độ phát của CSS animation theo vận tốc cuộn của Lenis).
+- Câu tuyên ngôn ở About đổi dần từ xám (`muted`) sang màu nhấn theo cuộn (`FillText`). Màu xám ban đầu vẫn đạt tương phản AA.
+- Thẻ bộ ảnh: ảnh bìa trôi chậm hơn khung (parallax). Trên desktop, thẻ cũ tối dần khi thẻ mới đè lên.
+- Trang chi tiết: ảnh hiện từ dưới lên khi cuộn tới. Ảnh đầu tiên (LCP) không bị ẩn.
+- Bật "giảm chuyển động": không gắn hiệu ứng nào, mọi nội dung hiện sẵn.
+- Test trình duyệt đã đưa vào repo: `tests/p2|p3|p5.test.js`, chạy bằng `npm run test:e2e`. Đã chạy 2 lần liên tiếp, đều qua.
+- Lighthouse mobile: `/vi` Perf 90, `/vi/works/demo-01` Perf 93. A11y, Best Practices, SEO đều 100. CLS 0, TBT 180–210ms (tăng do có thêm hiệu ứng GSAP). LCP 2.8–3.0s.
+
+## Còn tồn sau Phase 5
+- Camera 3D theo cuộn chờ Phase 4 (avatar).
+- Chưa thử trên điện thoại thật. Playwright chỉ giả lập iPhone 13.
+- Hero chưa có hiệu ứng mở đầu, chờ ảnh chân dung.
+- LCP vẫn ~2.9s (xem phần còn tồn của Phase 3).

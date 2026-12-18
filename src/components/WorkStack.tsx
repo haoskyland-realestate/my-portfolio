@@ -6,7 +6,7 @@ import { works } from "@/content/works";
 // Thẻ bộ ảnh xếp chồng: mỗi thẻ dính ở đầu màn hình, thẻ sau trượt lên đè thẻ trước.
 export default function WorkStack({ lang, view }: { lang: Locale; view: string }) {
   return (
-    <ol className="space-y-[12vh] md:space-y-[20vh]">
+    <ol data-stack className="space-y-[12vh] md:space-y-[20vh]">
       {works.map((w, i) => (
         <li key={w.slug} className="md:sticky" style={{ top: `calc(5rem + ${i * 1.5}rem)` }}>
           <Link
@@ -20,7 +20,8 @@ export default function WorkStack({ lang, view }: { lang: Locale; view: string }
               sizes="(min-width: 1440px) 1280px, 100vw"
               placeholder="blur"
               blurDataURL={w.cover.blurDataURL}
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              data-parallax
+              className="scale-[1.15] object-cover transition-[scale] duration-700 group-hover:scale-[1.18]"
             />
             <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-bg/70 via-transparent to-bg/30 p-6 md:p-10">
               <div className="flex items-start justify-between font-display text-[clamp(1.75rem,4vw,3.5rem)] uppercase leading-[1.15]">
