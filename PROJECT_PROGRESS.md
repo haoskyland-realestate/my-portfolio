@@ -4,8 +4,8 @@
 |---|---|---|
 | 0. Kiểm tra repo | ✅ Xong | 18/12/2026 |
 | 1. Đặc tả + kế hoạch | ✅ Đã duyệt | 18/12/2026 |
-| 2. Nền tảng + điều hướng | 🟡 Xong, **chờ duyệt** | 18/12/2026 |
-| 3. Photography | ⬜ Chưa làm | — |
+| 2. Nền tảng + điều hướng | ✅ Đã duyệt | 18/12/2026 |
+| 3. Photography | 🟡 Xong với ảnh tạm, **chờ duyệt** | 18/12/2026 |
 | 4. 3D | ⬜ Chưa làm | — |
 | 5. Motion | ⬜ Chưa làm | — |
 | 6. Team + Contact | ⬜ Chưa làm | — |
@@ -31,3 +31,18 @@
 - Hero đang là khối tạm, chờ ảnh chân dung (Phase 3) và avatar (dựng sau).
 - Chưa chạy Lighthouse và axe (để Phase 7).
 - `proxy.ts` cần máy chủ Next (Vercel được). Nếu chọn GitHub Pages thì phải đổi sang trang chuyển hướng tĩnh.
+
+## Kết quả Phase 3
+- Quy trình ảnh: bỏ ảnh gốc vào `assets-src/works/<tên-bộ>/` rồi chạy `npm run images`. Script xoay ảnh theo EXIF, thu cạnh dài về tối đa 2400px, tạo ảnh mờ dùng làm nền chờ, rồi ghi `src/content/works.generated.json`. Bản gốc không bị sửa. Next.js tự trả ảnh AVIF/WebP theo cỡ màn hình.
+- Trang chủ: thẻ bộ ảnh xếp chồng (sticky), ảnh nền mờ trong lúc tải, bấm vào thẻ mở trang chi tiết.
+- Trang chi tiết `/vi|en/works/<tên-bộ>`: tiêu đề lớn, năm và thể loại, lưới ảnh lệch (ảnh ngang chiếm cả hàng, ảnh dọc so le), link sang bộ tiếp theo.
+- Đường dẫn bộ ảnh không tồn tại: hiện trang "không tìm thấy" kèm `noindex`. Mã HTTP là 200 theo cơ chế streaming của Next 16 Cache Components (đúng tài liệu Next).
+- Tối ưu: GSAP và Lenis tải sau lần vẽ đầu. Hiệu ứng chuyển trang dùng Web Animations API có sẵn trong trình duyệt và bỏ qua ở lần tải đầu. Giảm font từ 14 xuống 5–9 file.
+- Lighthouse mobile (localhost, giả lập 4G chậm): Performance 93–95, Accessibility 100, Best Practices 100, SEO 100. CLS 0, TBT 70–130ms.
+- Kiểm tra đã chạy: build, tsc, eslint. Playwright: 3 thẻ hiện đủ, thẻ dính khi cuộn, mở chi tiết đủ 6 ảnh, không ảnh hỏng, chuyển bộ tiếp theo, đổi ngôn ngữ, ảnh trả về AVIF, slug lạ ra trang không tìm thấy, mobile không tràn ngang. Bộ test Phase 2 chạy lại vẫn qua.
+
+## Còn tồn sau Phase 3
+- **LCP ~2.9s**, chưa đạt mục tiêu 2.5s. Phần chậm còn lại là font tiêu đề (Anton) và TTFB giả lập. Đo lại trên hosting thật với ảnh thật ở Phase 7. Hướng xử lý: chỉ tải bộ ký tự cần cho chữ in hoa, chỉnh font dự phòng.
+- 3 bộ `demo-*` là ảnh tạm. Thay bằng ảnh thật: thêm thư mục ảnh, sửa chữ trong `src/content/works.ts`, xoá `demo-*` (cần Hào đồng ý), chạy `npm run images`.
+- Hero vẫn là khối tạm, chờ ảnh chân dung.
+- Đã đặt `SITE_URL` qua biến môi trường, cần gán khi deploy.

@@ -24,7 +24,7 @@ export default function Nav({ lang }: { lang: Locale }) {
           ))}
         </ul>
         <div className="ml-auto flex items-center gap-6">
-          <Link href={otherPath} hrefLang={other} className="label text-muted hover:text-text" aria-label={other === "en" ? "English" : "Tiếng Việt"}>
+          <Link href={otherPath} hrefLang={other} className="label text-muted hover:text-text" aria-label={`${other.toUpperCase()} — ${other === "en" ? "English" : "Tiếng Việt"}`}>
             {other.toUpperCase()}
           </Link>
           <a href={`/${lang}#contact`} className="label hidden hover:text-accent sm:inline">{site.book[lang]}</a>

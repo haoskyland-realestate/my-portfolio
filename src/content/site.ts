@@ -33,6 +33,11 @@ export const site = {
       ghost: "WORKS",
       label: { vi: "Ảnh chọn lọc", en: "Selected photography" } as T,
       empty: { vi: "Bộ ảnh đang được cập nhật.", en: "Photo series coming soon." } as T,
+      view: { vi: "Xem bộ ảnh", en: "View series" } as T,
+      back: { vi: "Tất cả dự án", en: "All works" } as T,
+      next: { vi: "Bộ tiếp theo", en: "Next series" } as T,
+      year: { vi: "Năm", en: "Year" } as T,
+      category: { vi: "Thể loại", en: "Category" } as T,
     },
     playground: {
       ghost: "PLAYGROUND",

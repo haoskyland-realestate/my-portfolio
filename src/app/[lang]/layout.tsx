@@ -8,13 +8,9 @@ import SmoothScroll from "@/components/SmoothScroll";
 import "../globals.css";
 
 const anton = Anton({ weight: "400", subsets: ["latin", "vietnamese"], variable: "--font-anton" });
-const cormorant = Cormorant_Garamond({
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-cormorant",
-});
-const vietnam = Be_Vietnam_Pro({ weight: ["300", "400", "500"], subsets: ["latin", "vietnamese"], variable: "--font-vietnam" });
+// Chỉ tải đúng độ đậm/kiểu đang dùng: mỗi biến thể thêm 2–3 file font.
+const cormorant = Cormorant_Garamond({ weight: "400", style: "italic", subsets: ["latin", "vietnamese"], variable: "--font-cormorant", preload: false });
+const vietnam = Be_Vietnam_Pro({ weight: "400", subsets: ["latin", "vietnamese"], variable: "--font-vietnam" });
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 
@@ -22,6 +18,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   const desc = lang === "en" ? "Photography, motion & 3D portfolio of Hào Sky." : "Portfolio nhiếp ảnh, motion và 3D của Hào Sky.";
   return {
+    // Đặt SITE_URL (vd. https://ten-mien-cua-hao) khi deploy để link chia sẻ/hreflang đúng tên miền.
+    metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
     title: "Hào Sky — Creative Portfolio",
     description: desc,
     alternates: { languages: { vi: "/vi", en: "/en" } },

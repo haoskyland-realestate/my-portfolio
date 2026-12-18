@@ -10,3 +10,7 @@
 - Nhánh: `claude/nifty-bohr-97bd09`. Commit ghi trong git log ("feat: Phase 2 …").
 - Chạy thử: `npm install && npm run dev`.
 - Bước tiếp theo: Phase 3 Photography, sau khi Hào duyệt và gửi ảnh.
+
+## CP-3 — 18/12/2026 — Phase 3 (Photography, ảnh tạm)
+- Nhánh: `claude/nifty-bohr-97bd09`, commit "feat: Phase 3 …".
+- Bước tiếp theo: thay ảnh thật, sau đó Phase 4 (3D, đang hoãn theo yêu cầu) hoặc Phase 5 (motion).

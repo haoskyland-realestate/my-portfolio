@@ -1,0 +1,41 @@
+import generated from "./works.generated.json";
+import type { Locale } from "./site";
+
+// Thông tin chữ của từng bộ ảnh. `slug` phải trùng tên thư mục trong assets-src/works/.
+// BẢN NHÁP: 3 bộ demo-* là ảnh tạm, thay bằng bộ ảnh thật của Hào.
+type Text = Record<Locale, string>;
+export type Series = { slug: string; title: Text; year: string; category: Text; summary: Text };
+
+const series: Series[] = [
+  {
+    slug: "demo-01",
+    title: { vi: "Bộ ảnh mẫu 01", en: "Sample series 01" },
+    year: "2026",
+    category: { vi: "Chân dung", en: "Portrait" },
+    summary: { vi: "Ảnh tạm để dựng giao diện. Sẽ thay bằng bộ ảnh thật.", en: "Placeholder images for layout. Real series coming." },
+  },
+  {
+    slug: "demo-02",
+    title: { vi: "Bộ ảnh mẫu 02", en: "Sample series 02" },
+    year: "2026",
+    category: { vi: "Thời trang", en: "Fashion" },
+    summary: { vi: "Ảnh tạm để dựng giao diện. Sẽ thay bằng bộ ảnh thật.", en: "Placeholder images for layout. Real series coming." },
+  },
+  {
+    slug: "demo-03",
+    title: { vi: "Bộ ảnh mẫu 03", en: "Sample series 03" },
+    year: "2026",
+    category: { vi: "Kiến trúc", en: "Architecture" },
+    summary: { vi: "Ảnh tạm để dựng giao diện. Sẽ thay bằng bộ ảnh thật.", en: "Placeholder images for layout. Real series coming." },
+  },
+];
+
+export type Photo = { src: string; width: number; height: number; blurDataURL: string };
+const photos = generated as Record<string, Photo[]>;
+
+// Chỉ hiện bộ nào đã có ảnh đã xử lý.
+export const works = series
+  .filter((s) => photos[s.slug]?.length)
+  .map((s) => ({ ...s, photos: photos[s.slug], cover: photos[s.slug][0] }));
+
+export const getWork = (slug: string) => works.find((w) => w.slug === slug);

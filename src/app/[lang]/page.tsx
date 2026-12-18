@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { hasLocale, site } from "@/content/site";
 import Hero from "@/components/Hero";
 import Section from "@/components/Section";
+import WorkStack from "@/components/WorkStack";
+import { works } from "@/content/works";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -20,7 +22,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </Section>
       <Section id="works" label={s.works.label[lang]} ghost={s.works.ghost}>
-        <p className="font-serif text-3xl italic text-muted">{s.works.empty[lang]}</p>
+        {works.length ? <WorkStack lang={lang} view={s.works.view[lang]} /> : <p className="font-serif text-3xl italic text-muted">{s.works.empty[lang]}</p>}
       </Section>
       <Section id="playground" label={s.playground.label[lang]} ghost={s.playground.ghost}>
         <p className="font-serif text-3xl italic text-muted">{s.playground.empty[lang]}</p>

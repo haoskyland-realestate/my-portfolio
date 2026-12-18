@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ảnh gốc: giữ ngoài git (dung lượng lớn); web dùng bản tối ưu trong public/media
+/assets-src/

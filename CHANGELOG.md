@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## [Phase 3] — 18/12/2026
+### Thêm
+- `scripts/optimize-images.mjs` (`npm run images`), `scripts/make-placeholders.mjs` (ảnh tạm demo).
+- `src/content/works.ts` + `works.generated.json`; thẻ bộ ảnh xếp chồng `WorkStack`; trang chi tiết `/[lang]/works/[slug]`.
+- next/image AVIF/WebP; `metadataBase` qua `SITE_URL`.
+### Sửa
+- Section dùng `overflow-x-clip` thay `overflow-hidden` để sticky hoạt động.
+- Hiệu ứng chuyển trang không chạy ở lần tải đầu (LCP); GSAP/Lenis tải trễ; giảm biến thể font.
+- Nhãn nút đổi ngôn ngữ khớp chữ hiển thị (a11y).
+
 ## [Phase 2] — 18/12/2026
 ### Thêm
 - Khung Next.js 16 (App Router, TS, Tailwind 4), GSAP + Lenis.
